@@ -925,6 +925,7 @@ function videoEnde() {
 }
 
 video.addEventListener("playing", () => { laedt.hidden = true; });
+video.addEventListener("timeupdate", () => { if (echtGestartet && video.currentTime > 0.05) laedt.hidden = true; });
 video.addEventListener("ended", videoEnde);
 video.addEventListener("error", () => { if (videoFertig) zeigePlatzhalter(); });
 tonKnopf.addEventListener("click", () => { video.muted = false; tonKnopf.hidden = true; });
